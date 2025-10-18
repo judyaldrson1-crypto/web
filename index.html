@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Telegram Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+      window.onload = () => {
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+
+        setTimeout(() => {
+          const initData = tg.initData || '';
+          const token = new URLSearchParams(initData).get('tgWebAppToken');
+
+          if (token) {
+            const newUrl = window.location.href.split('#')[0] + `#tgWebAuthToken=${token}`;
+            window.location.replace(newUrl); // Replace to avoid history clutter
+          } else {
+            document.body.innerHTML += "<p>No token found.</p>";
+          }
+        }, 100);
+      };
+    </script>
+  </head>
+  <body>
+    <h3>Telegram Mini App</h3>
+    <p>Waiting for token...</p>
+  </body>
+</html>
